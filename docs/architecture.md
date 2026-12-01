@@ -30,7 +30,6 @@ The charts use upstream Helm dependencies declared in each `Chart.yaml`; the rep
 | `home-assistant` | Home Assistant, HACS init container, ingress/TLS, persistent config |
 | `homepage` | Home dashboard, service links and Kubernetes/monitoring widgets |
 | `linkding` | Bookmark manager with PostgreSQL credentials from External Secrets |
-| `litellm` | LiteLLM proxy with PostgreSQL and secret-backed keys/config |
 | `memos` | Notes service with persistent data |
 | `opnsense-backup` | Kubernetes CronJob/RBAC manifests and ECR-token helper resources |
 | `speedtest` | Scheduled Speedtest Tracker backed by PostgreSQL |
@@ -38,7 +37,7 @@ The charts use upstream Helm dependencies declared in each `Chart.yaml`; the rep
 
 ### Databases and platform
 
-CloudNativePG clusters are declared for Home Assistant, Linkding, LiteLLM and Speedtest. `databases/pgadmin` defines the database UI. Platform charts install CloudNativePG, EMQX and Grafana; system charts bootstrap Argo CD and External Secrets and manage cert-manager, Longhorn and kube-prometheus-stack.
+CloudNativePG clusters are declared for Home Assistant, Linkding and Speedtest. `databases/pgadmin` defines the database UI. Platform charts install CloudNativePG, EMQX and Grafana; system charts bootstrap Argo CD and External Secrets and manage cert-manager, Longhorn and kube-prometheus-stack.
 
 ### Cluster DNS
 
@@ -62,7 +61,7 @@ These are source-review observations, not proof of a current exploit or live mis
 1. **Mitigated in the follow-up remediation.** Bootstrap now validates that both AWS credential environment variables are set and constructs the Kubernetes Secret directly from those values, without writing a plaintext manifest to disk. The Secret-creation task uses Ansible `no_log` to suppress credential-bearing task output. Static AWS credentials remain a separate concern; least privilege, rotation, and workload identity are still follow-up items.
 2. **High — Static AWS credentials are bootstrapped into the cluster.** The External Secrets store authenticates via a Kubernetes Secret containing access keys. Verify the IAM principal is least-privileged, rotated, and restricted to the required Secrets Manager paths; consider workload identity/OIDC where supported.
 3. **High — pgAdmin values include a literal default password.** [`databases/pgadmin/values.yaml`](../databases/pgadmin/values.yaml) contains literal initial login settings, including a default password; values are deliberately not repeated here. Replace with External Secrets and rotate any deployed credential before exposing/reusing this chart.
-4. **Medium — Mutable image tags reduce deployment reproducibility.** Several workloads use `latest`, `stable`, or `main-stable` (including Speedtest Tracker, pgAdmin, Memos and LiteLLM). Pin versions or digests and define an update process.
+4. **Medium — Mutable image tags reduce deployment reproducibility.** Several workloads use `latest`, `stable`, or `main-stable` (including Speedtest Tracker, pgAdmin and Memos). Pin versions or digests and define an update process.
 5. **Medium — Bootstrap waits a fixed 180 seconds for the External Secrets webhook.** A fixed pause can be unnecessarily slow or fail on slower starts. Prefer a readiness/condition wait with a timeout.
 6. **Medium — External provisioning target files are local prerequisites.** The Makefile expects populated `config/backend/prod.tfbackend` and `config/environment/prod.tfvars`, while only examples are tracked. Documented safety checks are important because `make -C external` executes `tofu apply` after planning.
 7. **Medium — No automated validation is checked in.** There is no test suite or CI workflow visible in the tracked source inventory. Add checks for YAML/Helm rendering, Ansible syntax, Terraform/OpenTofu formatting and validation, with secrets and live apply excluded.

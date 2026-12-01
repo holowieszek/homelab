@@ -28,7 +28,6 @@ external-secrets:
               - "grafana"
               - "homepage"
               - "linkding"
-              - "litellm"
               - "longhorn"
               - "opnsense-backup"
               - "home-assistant"
