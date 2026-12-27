@@ -28,10 +28,10 @@ external-secrets:
               - "grafana"
               - "homepage"
               - "linkding"
-              - "litellm"
               - "longhorn"
               - "opnsense-backup"
               - "home-assistant"
+              - "kiosk"
     - apiVersion: external-secrets.io/v1alpha1
       kind: PushSecret
       metadata:

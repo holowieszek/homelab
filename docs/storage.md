@@ -57,10 +57,9 @@ CloudNativePG `1.25` [10].
 | --- | ---: | --- | --- |
 | [Home Assistant](../databases/home-assistant-db/cluster.yaml) | 1 | `30Gi` | `longhorn` |
 | [Linkding](../databases/linkding-db/cluster.yaml) | 1 | `1Gi` | Not set |
-| [LiteLLM](../databases/litellm-db/cluster.yaml) | 1 | `1Gi` | Not set |
 | [Speedtest](../databases/speedtest-db/cluster.yaml) | 1 | `2Gi` | Not set |
 
-All four Cluster manifests configure Barman object-store backups to S3, with
+All three Cluster manifests configure Barman object-store backups to S3, with
 Secret-backed credentials, gzip compression for data and WAL, and
 `retentionPolicy: 21d`. This is a recovery-window policy, not an S3 object
 expiration rule [10]. Their ScheduledBackup declarations set `immediate: true`
@@ -78,7 +77,7 @@ success is implied.
 
 Without an explicit storage class, CNPG relies on the Kubernetes default [11];
 Longhorn being declared default does not prove the effective class of existing
-PVCs. All four clusters now declare one PostgreSQL instance each, with no standby
+PVCs. All three clusters now declare one PostgreSQL instance each, with no standby
 [12]; this does not provide database-level failover redundancy. The cluster
 manifests do not specify synchronous replication or placement constraints, and
 Longhorn values do not explicitly override volume replica counts. PostgreSQL

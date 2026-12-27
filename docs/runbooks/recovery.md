@@ -184,8 +184,8 @@ Bootstrap recovery is an initialization input, not a periodic restore. Current
 schedules, `immediate: true`, and declared retention do not establish existence
 or retention of the historical bootstrap source. Do not change the bootstrap
 source to match current output, recreate a Cluster, or select a restore target
-based only on these names. Only LiteLLM declares
-`bootstrap.initdb`, as documented in the catalog.
+based only on these names. No current cluster manifest declares
+`bootstrap.initdb`.
 
 If the required backup and WAL availability cannot be independently confirmed
 by an authorized backup owner, stop before restoration. This runbook does not
