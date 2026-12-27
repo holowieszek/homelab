@@ -125,11 +125,13 @@ The active policies in [IAM source](../external/iam.tf) declare:
   create/tag/write access on selected credential destinations; and list plus
   object read/write/delete access for database and volume backup storage.
 - DNS record-list/change authority for the declared zone, broader than TXT-only
-  challenges, plus discovery/change-status access and registry-token retrieval.
+  challenges, plus discovery/change-status access, registry-token retrieval,
+  and image pulls from the private `ecr_sms_gateway` repository.
 - A separate backup policy with bucket-list and object-write access to its
   declared backup target; it does not declare object-read/delete in that policy.
 - An OIDC-associated policy with registry-token and service-bearer-token actions
-  on wildcard resources and image-upload actions on selected public registries.
+  on wildcard resources and image-upload actions on selected public registries
+  and the private `ecr_sms_gateway` repository.
   The service-name condition shown for bearer-token retrieval is commented out.
 
 The [OIDC module](../external/modules/iam/identity-provider/v1/main.tf) declares

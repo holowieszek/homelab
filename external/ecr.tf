@@ -15,3 +15,9 @@ module "ecr_cloudlog" {
 
   name = format("%s-ecr-cloudlog", module.default_label.id)
 }
+
+module "ecr_sms_gateway" {
+  source = "./modules/ecr/private/v1"
+
+  name = format("%s-ecr-sms-gateway", module.default_label.id)
+}
