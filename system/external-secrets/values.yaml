@@ -32,6 +32,7 @@ external-secrets:
               - "opnsense-backup"
               - "home-assistant"
               - "kiosk"
+              - "sms-gateway"
     - apiVersion: external-secrets.io/v1alpha1
       kind: PushSecret
       metadata:

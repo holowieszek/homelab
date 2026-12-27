@@ -118,16 +118,16 @@ data "aws_iam_policy_document" "service_account_policy" {
     resources = ["*"]
   }
 
-  # statement {
-  #   actions = [
-  #     "ecr:BatchCheckLayerAvailability",
-  #     "ecr:GetDownloadUrlForLayer",
-  #     "ecr:BatchGetImage"
-  #   ]
-  #   resources = [
-  #     module.ecr_weather_station.arn,
-  #   ]
-  # }
+  statement {
+    actions = [
+      "ecr:BatchCheckLayerAvailability",
+      "ecr:GetDownloadUrlForLayer",
+      "ecr:BatchGetImage"
+    ]
+    resources = [
+      module.ecr_sms_gateway.arn
+    ]
+  }
 }
 
 module "oidc_github" {
@@ -176,6 +176,21 @@ data "aws_iam_policy_document" "oidc_github" {
     resources = [
       module.ecr_token_helper.arn,
       module.ecr_opnsense_backup_tool.arn
+    ]
+  }
+
+  statement {
+    actions = [
+      "ecr:BatchCheckLayerAvailability",
+      "ecr:BatchGetImage",
+      "ecr:CompleteLayerUpload",
+      "ecr:InitiateLayerUpload",
+      "ecr:PutImage",
+      "ecr:UploadLayerPart"
+    ]
+
+    resources = [
+      module.ecr_sms_gateway.arn
     ]
   }
 }

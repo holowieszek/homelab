@@ -6,7 +6,7 @@ variable "name" {
 variable "mutability" {
   description = "The tag mutability setting for the repository"
   type        = string
-  default     = "INMUTABLE"
+  default     = "IMMUTABLE"
 }
 
 variable "force_delete" {
