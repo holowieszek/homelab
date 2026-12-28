@@ -1,6 +1,6 @@
 # Open questions and operator follow-up
 
-Source snapshot: `6693a0a4029e845cca8bf4554d8a6203bf5378b7`. These questions concern repository configuration and runtime controls and do not imply a production fault. A separate read-only inventory on 2026-10-10 provides limited point-in-time evidence in the [K3s audit record](kubernetes-audit.md); verify current runtime behavior before making changes.
+Source snapshot: `0bc96abc169c23e16bf4f2626bf1e64a5862e24a`. These questions concern repository configuration and runtime controls and do not imply a production fault. A separate read-only inventory on 2026-10-10 provides limited point-in-time evidence in the [K3s audit record](kubernetes-audit.md); verify current runtime behavior before making changes.
 
 ## Provisioning and credentials
 

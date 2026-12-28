@@ -2,7 +2,7 @@
 
 ## Scope and evidence
 
-This review describes checked-in declarations and potential risks, not a complete runtime security assessment or evidence of compromise. A separate [read-only K3s inventory](kubernetes-audit.md) on 2026-10-10 recorded limited resource metadata and validated the inventory identity's RBAC; it found no standard NetworkPolicy objects but did not assess effective network enforcement, workload configuration, or traffic. Source was inspected at revision `6693a0a4029e845cca8bf4554d8a6203bf5378b7`, alongside existing documentation and the networking and storage guides in this working tree. Concrete domains, addresses, hostnames, cloud resource names, and internal identifiers are deliberately omitted; source links use relative repository paths.
+This review describes checked-in declarations and potential risks, not a complete runtime security assessment or evidence of compromise. A separate [read-only K3s inventory](kubernetes-audit.md) on 2026-10-10 recorded limited resource metadata and validated the inventory identity's RBAC; it found no standard NetworkPolicy objects but did not assess effective network enforcement, workload configuration, or traffic. Source was inspected at revision `0bc96abc169c23e16bf4f2626bf1e64a5862e24a`, alongside existing documentation and the networking and storage guides in this working tree. Concrete domains, addresses, hostnames, cloud resource names, and internal identifiers are deliberately omitted; source links use relative repository paths.
 
 Start with the [repository overview](../README.md) and
 [documentation index](index.md). Findings below establish what source declares;
@@ -76,7 +76,7 @@ DNS challenges. See [networking: DNS credential trust boundary](networking.md#ac
 
 [External Secrets values](../system/external-secrets/values.yaml) declare a
 shared `ClusterSecretStore` using Secret-backed AWS authentication and an
-explicit namespace eligibility list. Upstream describes this cluster-scoped
+explicit namespace eligibility list, including `sms-gateway`. Upstream describes this cluster-scoped
 store and its namespace conditions [5]. Those conditions decide where an
 ExternalSecret may use the store; they do not map each eligible namespace to a
 distinct allowed remote-secret path.

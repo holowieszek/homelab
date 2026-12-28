@@ -2,7 +2,7 @@
 
 For the architecture/service map see [architecture](architecture.md) and the [service catalog](service-catalog.md); for Ansible/OpenTofu provisioning roles and module calls see the [provisioning reference](provisioning-reference.md). This guide documents the commands represented by the repository. Run them only from a trusted operator workstation with the intended inventory, cloud account, and cluster credentials. Commands that apply infrastructure or cluster changes are explicitly marked.
 
-Source snapshot: `6693a0a4029e845cca8bf4554d8a6203bf5378b7`. This guide makes no assertions about live hosts, AWS resources, cluster health, or backup success.
+Source snapshot: `0bc96abc169c23e16bf4f2626bf1e64a5862e24a`. This guide makes no assertions about live hosts, AWS resources, cluster health, or backup success.
 
 ## Prerequisites
 

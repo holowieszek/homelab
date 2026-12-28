@@ -2,7 +2,7 @@
 
 ## Review baseline and evidence
 
-Repository baseline reviewed: `6693a0a4029e845cca8bf4554d8a6203bf5378b7`. This catalog is derived from checked-in configuration, principally the referenced `Chart.yaml`, `values.yaml`, templates, Kubernetes manifests, and `databases/*/cluster.yaml` files. It does not assert that any resource is currently installed, healthy, reachable, or successfully backing up. No Kubernetes API, AWS account, or private repository was queried.
+Repository baseline reviewed: `0bc96abc169c23e16bf4f2626bf1e64a5862e24a`. This catalog is derived from checked-in configuration, principally the referenced `Chart.yaml`, `values.yaml`, templates, Kubernetes manifests, and `databases/*/cluster.yaml` files. It does not assert that any resource is currently installed, healthy, reachable, or successfully backing up. No Kubernetes API, AWS account, or private repository was queried.
 
 ## Reconciliation map
 
@@ -73,7 +73,7 @@ These clusters bootstrap by recovering from the previous server name in `externa
 
 ## Secret-provider reference flow
 
-`system/external-secrets/values.yaml` declares the `secretstore-sample` `ClusterSecretStore` backed by AWS Secrets Manager in `eu-central-1`. `system/bootstrap.yml` creates the initial `awssm-secret` in the `external-secrets` namespace from `HOMELAB_ESO_ACCESS_KEY` and `HOMELAB_ESO_SECRET_ACCESS_KEY` before installing the operator. Namespace-local ExternalSecrets refer to the ClusterSecretStore and materialize application/database secrets; namespace eligibility is declared in the store's conditions.
+`system/external-secrets/values.yaml` declares the `secretstore-sample` `ClusterSecretStore` backed by AWS Secrets Manager in `eu-central-1`. `system/bootstrap.yml` creates the initial `awssm-secret` in the `external-secrets` namespace from `HOMELAB_ESO_ACCESS_KEY` and `HOMELAB_ESO_SECRET_ACCESS_KEY` before installing the operator. Namespace-local ExternalSecrets refer to the ClusterSecretStore and materialize application/database secrets; namespace eligibility is declared in the store's conditions. The eligibility list now includes `sms-gateway`. This public repository declares its private ECR repository and IAM permissions, but no `apps/sms-gateway` workload or namespace-local ExternalSecret; store eligibility does not establish a deployed consumer or secret synchronization.
 
 | Consumer | Kubernetes Secret(s) declared | AWS Secrets Manager path(s) referenced in source |
 |---|---|---|
