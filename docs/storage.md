@@ -1,6 +1,6 @@
 # Storage and backup declarations
 
-Source snapshot: `6693a0a4029e845cca8bf4554d8a6203bf5378b7`.
+Source snapshot: `0bc96abc169c23e16bf4f2626bf1e64a5862e24a`.
 
 ## Scope
 
